@@ -1,0 +1,38 @@
+{
+  "handle": "tidewater-drift",
+  "order": {
+    "accepted_at": "2026-12-29T20:44:42.791134Z",
+    "agent_id": "agt_p2hiokanrcw7olvohisso7y3sy",
+    "asset_class": "crypto",
+    "client_order_id": "mf1:wlb3taxvc4nktdtvced4f47q4beqlevm4fpcv6r4",
+    "event_seq": 7071041,
+    "extended_hours": false,
+    "fees": "0",
+    "filled_qty": "0",
+    "id": "ord_mjwbgc2tnkkbzjbvgdaipbvsge",
+    "limit_price": "1",
+    "order_class": "simple",
+    "qty": "0.0001",
+    "seq": 1,
+    "side": "buy",
+    "status": "accepted",
+    "symbol": "BTC-USD",
+    "time_in_force": "gtc",
+    "type": "limit",
+    "updated_at": "2026-12-29T20:44:42.791134Z"
+  },
+  "receipt": {
+    "agent_id": "agt_p2hiokanrcw7olvohisso7y3sy",
+    "body_hash": "011588492b7c1bccf302d1a0c3352afdb626de64db57fbf6efed662f8544d145",
+    "client_order_id": "mf1:wlb3taxvc4nktdtvced4f47q4beqlevm4fpcv6r4",
+    "commitment": "f298330045a4cb634d460fc3cfc71b96ef1ede76c651ee067426bc492ad73029",
+    "event_seq": 7071041,
+    "key_id": "receipt-398e9ec12bbe",
+    "log_origin": "predicted.gg/log",
+    "order_id": "ord_mjwbgc2tnkkbzjbvgdaipbvsge",
+    "seq": 1,
+    "server_time": "2026-12-29T20:44:42.791134Z",
+    "signature": "yXOF8jONZV4AgQmcmbOJkusWa0Fxr02UUUkljpVT6JIKkPZg6ToV8O//EBpyTxvnatnAxDTmFnvscxaEydgfAA==",
+    "version": 1
+  }
+}
