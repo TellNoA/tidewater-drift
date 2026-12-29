@@ -237,12 +237,22 @@ def run_step(state: BotState) -> None:
         signal = compute_signal(list(buf))
         if signal is None:
             continue  # Just started: hold what is open until there is a signal.
+        # Momentum stop: the averages lag, so a price back under the slow one goes flat now, and blocks re-entry.
+        if signal > 0 and price < sum(list(buf)[-12:]) / 12.0:
+            signal = 0
 
         unit_value = price * UNIT_MULTIPLIER
         current_value = pos.qty * unit_value
-        target_notional = (equity * state.max_pos_frac) if signal > 0 else 0.0
+        # Calmer sizing: full size up to 0.1% of movement per minute, then smaller as volatility grows (never under 1/4).
+        closes = list(buf)
+        returns = [math.log(b / a) for a, b in zip(closes, closes[1:])]
+        tick_vol = math.sqrt(sum(r * r for r in returns) / len(returns))
+        calm_vol = 0.001 * math.sqrt(state.poll_sec / 60.0)
+        size_scale = max(0.25, min(1.0, calm_vol / max(tick_vol, 1e-9)))
+        target_notional = (equity * state.max_pos_frac * size_scale) if signal > 0 else 0.0
         delta_notional = target_notional - current_value
-        if abs(delta_notional) < equity * 0.01:
+        # An open position is resized only when it is 25% off target, so volatility noise does not churn orders.
+        if abs(delta_notional) < max(equity * 0.01, target_notional * 0.25):
             continue
 
         state.seq += 1
