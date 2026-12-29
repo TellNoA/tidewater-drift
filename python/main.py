@@ -49,7 +49,7 @@ UNIT_MULTIPLIER = 1
 # Decimals a partial sell is rounded down to; a full close sends the exact quantity held.
 QTY_DECIMALS = 6
 # How far the fast average must sit from the slow one, as a fraction, before the bot acts.
-SIGNAL_THRESHOLD = 0.002
+SIGNAL_THRESHOLD = 0.0015
 
 
 def required_env(*names: str) -> str:
